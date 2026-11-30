@@ -1,5 +1,5 @@
 
-       $(document).ready(function() {
+      $(document).ready(function() {
 
     // RESOURCE PAGE BUTTON
     $("#resource-page").click(function() {
@@ -33,67 +33,97 @@
 
     // FOOD RECIPES
     const foods = {
+
         bagel: {
-            
             ingredients: ["Cream Cheese", "Butter", "Bagel"]
         },
-        sandwich: {
-           
-            ingredients: ["Bread", "Cheese", "Lettuce", "Tomato"]
+
+        croissant: {
+            ingredients: ["Croissant", "Ham", "Cheese"]
         },
+
         cookie: {
-            
             ingredients: ["Flour", "Sugar", "Chocolate Chips"]
         },
-        brownie: {
-            
-            ingredients: ["Flour", "Sugar", "Chocolate"]
-        },
-      
-        
+
+        muffin: {
+            ingredients: ["Flour", "Sugar", "Blueberries"]
+        }
+
     };
 
 
     // DRINK RECIPES
     const drinks = {
+
         coffee: {
-          
             ingredients: ["Coffee", "Water"]
         },
+
         latte: {
-            
             ingredients: ["Espresso", "Milk"]
         },
+
         tea: {
-          
             ingredients: ["Tea", "Water"]
         },
+
         lemonade: {
-           
             ingredients: ["Lemon", "Water", "Sugar"]
         }
+
     };
 
 
-    // ALL AVAILABLE INGREDIENTS
+    // ALL AVAILABLE FOOD INGREDIENTS
     const foodIngredients = [
-        "Cream Cheese", "Butter", "Jam",
-        "Peanut Butter", "Nutella", "Bread",
-        "Cheese", "Lettuce", "Tomato",
-        "Flour", "Sugar", "Chocolate Chips",
-         "Bagel", "chocolate"
+        "Cream Cheese",
+        "Butter",
+        "Cheese",
+        "Flour",
+        "Sugar",
+        "Chocolate Chips",
+        "Bagel",
+        "Blueberries",
+        "Croissant",
+        "Ham"
     ];
 
+
+    // ALL AVAILABLE DRINK INGREDIENTS
     const drinkIngredients = [
-        "Coffee", "Water", "Espresso",
-        "Milk", "Tea", "Lemon",
-        "Sugar", "Ice", "Honey"
+        "Coffee",
+        "Water",
+        "Espresso",
+        "Milk",
+        "Tea",
+        "Lemon",
+        "Sugar",
+        "Ice",
+        "Honey"
     ];
+
+
+    // INGREDIENT IMAGES
+    // Add your ingredient drawings here
+    const ingredientImages = {
+
+        "Croissant": "Croissant.PNG",
+        "Butter": "butter.jpg",
+        "Chocolate Chips": "Chocochip.png",
+        "Bagel": "Bagel.jpg",
+        "Cream Cheese": "toppings.png",
+        "Cheese": "toppings.png",
+        "Ham": "toppings.png",
+        "Blueberries": "img_0570.png"
+
+    };
 
 
     // CURRENT RECIPE AND INGREDIENTS
     let currentFood = "";
     let currentDrink = "";
+
     let addedFood = [];
     let addedDrink = [];
 
@@ -105,11 +135,15 @@
         let container;
 
         if (type === "food") {
+
             ingredients = foodIngredients;
             container = $("#food-ingredients");
+
         } else {
+
             ingredients = drinkIngredients;
             container = $("#drink-ingredients");
+
         }
 
         container.empty();
@@ -118,13 +152,30 @@
 
             let button = $("<button>")
                 .addClass("ingredient")
-                .text(ingredient)
                 .attr("draggable", true)
                 .attr("data-ingredient", ingredient);
+
+
+            // DISPLAY INGREDIENT IMAGE
+            if (ingredientImages[ingredient]) {
+
+                button.html(
+                    '<img src="' + ingredientImages[ingredient] +
+                    '" class="ingredient-image" draggable="false" alt="' +
+                    ingredient + '">' +
+                    '<p>' + ingredient + '</p>'
+                );
+
+            } else {
+
+                button.text(ingredient);
+
+            }
 
             container.append(button);
 
         });
+
     }
 
 
@@ -170,11 +221,19 @@
     function addIngredient(type, ingredient) {
 
         if (type === "food") {
+
             if (!currentFood) return;
+            if (!foodIngredients.includes(ingredient)) return;
+
             addedFood.push(ingredient);
+
         } else {
+
             if (!currentDrink) return;
+            if (!drinkIngredients.includes(ingredient)) return;
+
             addedDrink.push(ingredient);
+
         }
 
         updateTray(type);
@@ -243,7 +302,9 @@
             : "drink";
 
         if (ingredient) {
+
             addIngredient(type, ingredient);
+
         }
 
     });
@@ -253,47 +314,66 @@
     function updateTray(type) {
 
         let items;
-        let display;
         let addedContainer;
 
         if (type === "food") {
 
             items = addedFood;
 
-            display = foods[currentFood].emoji;
-
             addedContainer = $("#food-added-ingredients");
 
-            $("#food-display").text(display);
+            $("#food-display").empty();
 
-            $("#food-feedback").text("");
+            $("#food-feedback")
+                .text("")
+                .removeClass("success error");
 
         } else {
 
             items = addedDrink;
 
-            display = drinks[currentDrink].emoji;
-
             addedContainer = $("#drink-added-ingredients");
 
-            $("#drink-display").text(display);
+            $("#drink-display").empty();
 
-            $("#drink-feedback").text("");
+            $("#drink-feedback")
+                .text("")
+                .removeClass("success error");
 
         }
 
         addedContainer.empty();
 
+
+        // DISPLAY ADDED INGREDIENTS
         items.forEach(function(ingredient, index) {
 
             let item = $("<span>")
-                .addClass("added-item")
-                .text(ingredient + " ");
+                .addClass("added-item");
 
+
+            // DISPLAY IMAGE IF INGREDIENT HAS ONE
+            if (ingredientImages[ingredient]) {
+
+                item.html(
+                    '<img src="' + ingredientImages[ingredient] +
+                    '" class="added-ingredient-image" alt="' +
+                    ingredient + '">'
+                );
+
+            } else {
+
+                item.text(ingredient + " ");
+
+            }
+
+
+            // REMOVE INGREDIENT BUTTON
             let removeButton = $("<button>")
                 .addClass("remove-ingredient")
                 .text("×")
                 .attr("type", "button");
+
 
             removeButton.click(function() {
 
@@ -304,6 +384,7 @@
             });
 
             item.append(removeButton);
+
             addedContainer.append(item);
 
         });
@@ -323,7 +404,9 @@
             if (!currentFood) return;
 
             recipe = foods[currentFood].ingredients;
+
             selected = addedFood;
+
             feedback = $("#food-feedback");
 
         } else {
@@ -331,25 +414,31 @@
             if (!currentDrink) return;
 
             recipe = drinks[currentDrink].ingredients;
+
             selected = addedDrink;
+
             feedback = $("#drink-feedback");
 
         }
 
-        // Compare ingredients regardless of order
+
+        // COMPARE INGREDIENTS REGARDLESS OF ORDER
         let correct = recipe.length === selected.length &&
             [...recipe].sort().join(",") ===
             [...selected].sort().join(",");
 
+
+        // CORRECT RECIPE
         if (correct) {
 
             feedback
-                .text("Correct! You made the recipe! 🎉")
+                .text("Correct! You made the recipe!")
                 .removeClass("error")
                 .addClass("success");
 
         } else {
 
+            // INCORRECT RECIPE
             feedback
                 .text("Incorrect recipe! Try again!")
                 .removeClass("success")
@@ -362,13 +451,17 @@
 
     // CHECK FOOD
     $("#check-food").click(function() {
+
         checkRecipe("food");
+
     });
 
 
     // CHECK DRINK
     $("#check-drink").click(function() {
+
         checkRecipe("drink");
+
     });
 
 
@@ -378,7 +471,9 @@
         addedFood = [];
 
         if (currentFood) {
+
             updateTray("food");
+
         }
 
     });
@@ -390,7 +485,9 @@
         addedDrink = [];
 
         if (currentDrink) {
+
             updateTray("drink");
+
         }
 
     });
@@ -400,9 +497,11 @@
     $("#back-to-food").click(function() {
 
         $("#food-workspace").hide();
+
         $("#food-options").show();
 
         currentFood = "";
+
         addedFood = [];
 
     });
@@ -412,9 +511,11 @@
     $("#back-to-drinks").click(function() {
 
         $("#drink-workspace").hide();
+
         $("#drink-options").show();
 
         currentDrink = "";
+
         addedDrink = [];
 
     });

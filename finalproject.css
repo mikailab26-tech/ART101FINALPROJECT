@@ -204,3 +204,38 @@ html {
 .error {
     color: red;
 }
+/* Food images on the menu */
+.menu-image {
+    width: 120px;
+    height: auto;
+}
+
+/* Food images in the preparation tray */
+.food-image {
+    width: 250px;
+    height: auto;
+}
+
+/* Food selection buttons */
+.food-choice {
+    background-color: #f4a8b8;
+    border-radius: 10px;
+    cursor: pointer;
+}
+/* Ingredient images before dragging */
+.ingredient-image {
+    width: 100px;
+    height: auto;
+    pointer-events: none;
+}
+
+/* Ingredient images after dragging */
+.added-ingredient-image {
+    width: 180px;
+    height: auto;
+}
+
+/* Ingredient names */
+.ingredient p {
+    margin: 5px;
+}
