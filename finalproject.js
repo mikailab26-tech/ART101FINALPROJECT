@@ -47,7 +47,7 @@
         },
 
         muffin: {
-            ingredients: ["Flour", "Sugar", "Blueberries"]
+            ingredients: [ "Flour", "Sugar", "Blueberries"]
         }
 
     };
@@ -56,8 +56,8 @@
     // DRINK RECIPES
     const drinks = {
 
-        coffee: {
-            ingredients: ["Coffee", "Water"]
+        Strawberry: {
+            ingredients: ["ice", "milk"]
         },
 
         latte: {
@@ -65,7 +65,7 @@
         },
 
         tea: {
-            ingredients: ["Tea", "Water"]
+            ingredients: ["Sugar", "Water"]
         },
 
         lemonade: {
@@ -80,23 +80,22 @@
         "Cream Cheese",
         "Butter",
         "Cheese",
-        "Flour",
         "Sugar",
         "Chocolate Chips",
         "Bagel",
         "Blueberries",
         "Croissant",
-        "Ham"
+        "Ham",
+        "Flour"
+        
     ];
 
 
     // ALL AVAILABLE DRINK INGREDIENTS
     const drinkIngredients = [
-        "Coffee",
         "Water",
         "Espresso",
         "Milk",
-        "Tea",
         "Lemon",
         "Sugar",
         "Ice",
@@ -112,12 +111,26 @@
         "Butter": "butter.jpg",
         "Chocolate Chips": "Chocochip.png",
         "Bagel": "Bagel.jpg",
-        "Cream Cheese": "toppings.png",
-        "Cheese": "toppings.png",
-        "Ham": "toppings.png",
-        "Blueberries": "img_0570.png"
+        "Cream Cheese": "cream cheese.png",
+        "Cheese": "cheese.png",
+        "Ham": "ham.png",
+        "Blueberries": "img_0570.png",
+        "Ice" : "ice.png",
+        "Water": "water.png",
+        "Sugar": "Sugar.png",
+        "Lemon": "lemon.png",
+        "Milk": "Milk.png",
+        "Honey": "Honey.png",
+        "Espresso": "espresso.png",
+        "Flour": "flour.png"
+        
+
+
+
+
 
     };
+
 
 
     // CURRENT RECIPE AND INGREDIENTS

@@ -75,8 +75,8 @@ html {
     position: absolute;
     top: 65%;
     left: 83%;
-    transform: translate(-50%, -50%);
     width: 20%;
+     transform: translate(-50%, -50%);
     background-color: transparent;
     color: #40251c;
     border: none;
