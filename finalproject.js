@@ -110,21 +110,21 @@
     const ingredientImages = {
 
         "Croissant": "Croissant.PNG",
-        "Butter": "butter.jpg",
+        "Butter": "Butter.jpg",
         "Chocolate Chips": "Chocochip.png",
         "Bagel": "Bagel.jpg",
-        "Cream Cheese": "cream cheese.png",
-        "Cheese": "cheese.png",
-        "Ham": "ham.png",
-        "Blueberries": "img_0570.png",
-        "Ice" : "ice.png",
-        "Water": "water.png",
+        "Cream Cheese": "Cream cheese.png",
+        "Cheese": "Cheese.png",
+        "Ham": "Ham.png",
+        "Blueberries": "Img_0570.png",
+        "Ice" : "Ice.png",
+        "Water": "Water.png",
         "Sugar": "Sugar.png",
-        "Lemon": "lemon.png",
+        "Lemon": "Lemon.png",
         "Milk": "Milk.png",
         "Honey": "Honey.png",
-        "Espresso": "espresso.png",
-        "Flour": "flour.png"
+        "Espresso": "Espresso.png",
+        "Flour": "Flour.png"
         
 
 
