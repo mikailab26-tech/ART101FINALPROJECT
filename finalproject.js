@@ -116,7 +116,7 @@
         "Cream Cheese": "Cream cheese.png",
         "Cheese": "Cheese.png",
         "Ham": "Ham.png",
-        "Blueberries": "IMG_0570.png",
+        "Blueberries": "IMG_0570.PNG",
         "Ice" : "Ice.png",
         "Water": "Water.png",
         "Sugar": "Sugar.png",
