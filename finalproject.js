@@ -124,7 +124,10 @@
         "Milk": "Milk.png",
         "Honey": "Honey.png",
         "Espresso": "Espresso.png",
-        "Flour": "Flour.png"
+        "Flour": "Flour.png",
+        "Strawberry": "Strawberry.png",
+        "Tea Bag":"Teabag.png"
+
         
 
 
