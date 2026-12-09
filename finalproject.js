@@ -56,8 +56,8 @@
     // DRINK RECIPES
     const drinks = {
 
-        Strawberry: {
-            ingredients: ["ice", "milk"]
+        smoothie: {
+            ingredients: ["Ice", "Milk","Strawberry"]
         },
 
         latte: {
@@ -65,7 +65,7 @@
         },
 
         tea: {
-            ingredients: ["Sugar", "Water"]
+            ingredients: ["Tea Bag", "Sugar", "Water"]
         },
 
         lemonade: {
@@ -99,7 +99,9 @@
         "Lemon",
         "Sugar",
         "Ice",
-        "Honey"
+        "Honey",
+        "Strawberry",
+        "Tea Bag"
     ];
 
 
